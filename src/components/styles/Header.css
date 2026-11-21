@@ -6,6 +6,12 @@ header {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+
+  /* 2320619 - Personal Feature: sticky header */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
  
 header h1 {
@@ -49,3 +55,5 @@ nav a:hover {
   font-weight: 700;
   text-align: center;
 }
+
+.user-name { color: #fff; font-size: 0.9rem; }

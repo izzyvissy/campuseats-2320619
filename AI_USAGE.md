@@ -66,3 +66,10 @@ import "./styles/Header.css";
   milestone is submitted after Week 4. I fixed it by checking the sheet.
   Separately, I pasted the wrong code into Header.jsx and VendorPage.jsx,
   and found it by checking each file against its name. Other than that, I tried click Vendors it got all empty which i found that it got URL wrong.
+
+  ## Week 5
+  - Tool(s): Claude
+  - What I asked for: Help understanding the parts of the Lab 5 sheet I was unclear about: B2 (AuthProvider and useAuth), B3 (login and register pages) and B4 (ProtectedRoute, the route tree and the Header changes), and what each TODO needed. I als asked for help reading a console error after running the app, and how to build RegisterPage from LoginPage.
+  - What I kept, changed or rejected, and why: I kept the structure from the lab sheet: AuthContext with a useAuth hook onAuthStateChanged with a cleanup in AuthProvider, a loading check before the redirect in ProtectedRoute, and cart and order wrapped in ProtectedRoute. I kept the TODO answers (returning the Firebase calls in login and logout, and navigate(goTo, { replace: true }) after login) because they match the sheet's hints, and I checked each one against how Firebase returns a Promise. I ignored the contentscript.js warnings in the console because they come from a browser extension, not my app.
+  - One thing the AI got wrong and how I fixed it: The App.jsx from Claude had the imports, but I only copied the new route tree into my own file and missed them, so the console showed "AuthProvider is not defined".
+  I read the error, found it pointed at App.jsx line 13, and added the missing imports for AuthProvider, LoginPage, RegisterPage and ProtectedRoute. Claude's first guess was a named versus default import mismatch, but the real cause was a missing import, which I found from the console message.

@@ -63,3 +63,5 @@ I used AI tools while building this project. My log is in [AI_USAGE.md](AI_USAGE
 
 - `week-2`
 - `week-3`
+- `week-4`
+- `react-done`

@@ -89,3 +89,12 @@ p { margin: 0; }
 .order h3 { margin: 0 0 4px; font-size: 1rem; }
 .order ul { margin: 8px 0; padding-left: 1.2rem; }
 .order-total { font-weight: 700; }
+
+.auth-page { max-width: 360px; margin: 0 auto; }
+.auth-page .form { padding: 1rem; }
+
+.btn-outline {
+  background: #fff;
+  color: var(--green);
+  border: 1px solid var(--green);
+}
