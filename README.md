@@ -1,5 +1,7 @@
 # CampusEats
 
+Live Application: https://campuseats-2320619.web.app/
+
 A campus food-ordering web app built with React and Vite for **BICS 3301 Cross-Platform Software Development**, IIUM.
 
 - **Name:** [MUHAMMAD AMIRUL IZZAT BIN MAHIDZAR]

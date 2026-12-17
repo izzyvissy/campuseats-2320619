@@ -1,18 +1,21 @@
-import './styles/MenuItemCard.css'
+import { Outlet } from 'react-router'
+import { Suspense } from 'react'
+import Header from './Header.jsx'
+import Footer from './Footer.jsx'
+import { Loading } from './Status.jsx'
 
-function MenuItemCard({ item, onAdd }) {
+function Layout() {
   return (
-    <article className="card menu-card">
-      <div className="thumb" aria-hidden="true">{item.name.charAt(0)}</div>
-      <p className="tag">{item.category}</p>
-      <h3>{item.name}</h3>
-      <p className="muted">{item.description}</p>
-      <p className="price">RM {item.price.toFixed(2)}</p>
-       <button className="btn" disabled={!item.available} onClick={() => onAdd(item)}>
-        {item.available ? 'Add to cart' : 'Sold out'}
-      </button>
-    </article>
+    <>
+      <Header />
+      <main className="container">
+        <Suspense fallback={<Loading />}>
+          <Outlet />
+        </Suspense>
+      </main>
+      <Footer />
+    </>
   )
 }
- 
-export default MenuItemCard
+
+export default Layout

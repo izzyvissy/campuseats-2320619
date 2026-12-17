@@ -13,3 +13,14 @@ Answer each question in 1–3 sentences, in your own words.
 
 4. Name one benefit of splitting the UI into small components.
 - Modularity and flexibility
+
+# Week 8 reflection
+
+1.  List your tests (at least 3). For each: what it checks, and what bug it would catch.
+- 
+
+2. Your deployment: the steps you ran, your live URL, and one problem you hit (e.g. 404 on refresh) with its fix.
+-
+
+3. One decision from Weeks 5–8 you would make differently now, and why.
+-
