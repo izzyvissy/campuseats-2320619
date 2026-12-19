@@ -70,3 +70,5 @@ I used AI tools while building this project. My log is in [AI_USAGE.md](AI_USAGE
 - `week-5`
 - `week-6`
 - `week-7`
+- `week-8`
+- `firebase-done`

@@ -3,6 +3,7 @@ import { useMyOrders } from '../hooks/useMyOrders.js'
 import OrderStatus from '../components/OrderStatus.jsx'
 import OrderActions from '../components/OrderActions.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import ReviewForm from "../components/features/rating_reviews/ReviewForm.jsx";
 
 function OrdersPage() {
   const { orders, loading, error } = useMyOrders()
@@ -34,6 +35,7 @@ function OrdersPage() {
               Placed {order.createdAt ? order.createdAt.toDate().toLocaleString('en-MY') : 'just now'}
             </p>
             <p className="price">RM {order.total.toFixed(2)}</p>
+            <ReviewForm key={order.id} order={order} />
             <OrderStatus status={order.status} />
             {order.status === 'Received' && <OrderActions order={order} />}
           </li>

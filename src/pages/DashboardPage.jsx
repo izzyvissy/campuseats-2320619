@@ -5,6 +5,7 @@ import { subscribeToMyVendor, setVendorOpen } from '../services/vendors.js'
 import VendorOrders from '../components/VendorOrders.jsx'
 import MenuManager from '../components/MenuManager.jsx'
 import { Loading } from '../components/Status.jsx'
+import VendorReviews from '../components/features/rating_reviews/VendorReviews.jsx'
 
 function DashboardPage() {
   const { user } = useAuth()
@@ -28,6 +29,7 @@ function DashboardPage() {
       </label>
       <VendorOrders ownerUid={user.uid} />
       <MenuManager vendorId={vendor.id} />
+      <VendorReviews vendorId={vendor.id} />
     </section>
   )
 }

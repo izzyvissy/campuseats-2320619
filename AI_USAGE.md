@@ -85,3 +85,19 @@ import "./styles/Header.css";
 - What I asked for: An overview of the Lab 7 sheet, the order to do it in, and whether I needed to do Part A. Help merging the B1 and B2 changes into my own AuthProvider.jsx and services/vendors.js. Help with which RoleRoute the dashboard route belongs in, and where vendorOwnerUid goes in placeOrders. Help reading a lint error in useSubscription.js and a Vite import error. Help finishing the Firestore rules (TODO 4, 5 and 6) and with the steps in the Firebase console (making an account admin, re-seeding, setting my shop's ownerUid).
 - What I kept, changed or rejected, and why: I kept the structure from the lab sheet: a profile document in users/{uid} that holds the role, RoleRoute for UI guarding, one useSubscription hook for every live query, and the approval flow that sets approved and the owner's role in one batch. I kept the rules drafted for the order create, vendor status update and student update and cancel, after reading them line by line: the create rule checks the shop's real owner, the vendor update uses diff().affectedKeys().hasOnly(['status']), and the student rules only apply while the order is Received. I added a separate vendor RoleRoute for /dashboard because each RoleRoute guards one role. I also added a recent/{uid} rule for my personal feature. [Add what you changed yourself, and which Playground tests you actually ran.]
 - One thing the AI got wrong and how I fixed it: Claude told me to type MenuManager.jsx from the lab sheet but never gave me the code, and the file did not exist, so Vite showed "Failed to resolve import ../components/MenuManager.jsx" from DashboardPage.jsx. I read the error, saw that the file was missing, and created it. The lab sheet's useSubscription also called setLoading(true) inside useEffect, which my editor flagged with the react-hooks/set-state-in-effect rule, so I removed that line because loading already starts as true.
+
+## Week 8
+- Tool(s): Claude & ChatGPT
+- What I asked for: An overview of the Lab 8 sheet and guide it, adding the memo, useCallback and useMemo changes to CartProvider, helping the problem encounters on `__tests__`. It also help reading errors such as my test files failing to parse, my vendor page showing repeated headers and footers, and the live site still showing an old build after I fixed it locally.
+- What I kept, changed or rejected, and why: kept what have been structure in Lab Sheet 8, I kept CartProvider's default export because App.jsx imports it that way, even though the sheet shows a named export. I moved my feature's logic into a pure function in features.js so I could test it.
+- One thing the AI got wrong and how I fixed it:  Nothing major was wrong in the AI's code this week. My own mistakes was added the wrong Layout code into MenuItemCard.jsx and swapped the two files, which made every menu item render a header and footer, and I named two test files .js instead of .jsx, so Vitest could not parse the JSX. reading the error messages and checking each file's contents. Fixed it by reading the error messages and checking each file's contents.
+
+## Week Extra feature (not my assigned feature): Ratings and Reviews
+- Source: I copied this from my feature from group project into
+  `src/components/features/rating_reviews` (`ReviewForms.jsx`, `ReviewForms.css`, `VendorRating.jsx`, `VendorReview.jsx`). I wrote this module myself in the group project
+- AI use: I only use my experience from the group project, AI use only at `firebase.js` because I forgot to add
+```
+export const db = getFirestore(app)
+```
+- What I changed to fit this app: import ReviewForm, VendorRating, and VendorReview on VendorPage.jsx and OrderPage.jsx.
+- Known limitation: reviews are not saved in Firestore. Which mean it could not store the review form. I left it as it is because of the deadline. Everything else about it works.
