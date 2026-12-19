@@ -67,7 +67,7 @@ import "./styles/Header.css";
   Separately, I pasted the wrong code into Header.jsx and VendorPage.jsx,
   and found it by checking each file against its name. Other than that, I tried click Vendors it got all empty which i found that it got URL wrong.
 
-  ## Week 5
+## Week 5
   - Tool(s): Claude
   - What I asked for: Help understanding the parts of the Lab 5 sheet I was unclear about: B2 (AuthProvider and useAuth), B3 (login and register pages) and B4 (ProtectedRoute, the route tree and the Header changes), and what each TODO needed. I als asked for help reading a console error after running the app, and how to build RegisterPage from LoginPage.
   - What I kept, changed or rejected, and why: I kept the structure from the lab sheet: AuthContext with a useAuth hook onAuthStateChanged with a cleanup in AuthProvider, a loading check before the redirect in ProtectedRoute, and cart and order wrapped in ProtectedRoute. I kept the TODO answers (returning the Firebase calls in login and logout, and navigate(goTo, { replace: true }) after login) because they match the sheet's hints, and I checked each one against how Firebase returns a Promise. I ignored the contentscript.js warnings in the console because they come from a browser extension, not my app.
